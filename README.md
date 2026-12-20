@@ -1,96 +1,193 @@
 # Finance Tracker
 
-A Python-based application for recording income and expenses, organizing transactions, monitoring balances, and managing personal budgets.
+A Python-based personal finance management application for recording income and expenses, organizing transactions, monitoring balances, and managing budgets.
 
 ## Project Overview
 
-The Finance Tracker is a semester project for the Software Construction and Development (SCD) course. It aims to provide a simple way for users to manage their personal finances and understand their spending habits.
+Finance Tracker is a semester project developed for the **Software Construction and Development (SCD) Lab** course.
 
-The project will be developed incrementally using Git, GitHub, and an agile approach. Requirements and features may be refined as development progresses.
+The application aims to simplify personal financial management by providing tools to record transactions, analyze spending patterns, monitor available balances, and track budget limits.
 
-## Problem Statement
+The project follows an **Agile and incremental development approach**, with collaborative development through Git and GitHub.
 
-Managing personal finances manually can make it difficult to track income, identify spending patterns, maintain transaction records, and stay within a budget. The Finance Tracker aims to simplify these activities through a single application.
+## Features
 
-## Project Objectives
+The planned application features include:
 
-- Record income and expenses.
-- Organize transactions into categories.
-- View and search transaction history.
-- Calculate the current balance and summarize spending.
-- Set budgets and notify users when spending limits are exceeded.
-
-## Initial Functional Requirements
-
-| ID | Requirement |
-|---|---|
-| FR-01 | The system shall allow users to add income transactions. |
-| FR-02 | The system shall allow users to add expense transactions. |
-| FR-03 | The system shall allow transactions to be assigned categories. |
-| FR-04 | The system shall display transaction history and support searching transactions. |
-| FR-05 | The system shall calculate the current balance and display spending summaries. |
-| FR-06 | The system shall allow users to set budget limits and alert them when spending exceeds a limit. |
-
-## Non-Functional Requirements
-
-- **Usability:** The interface should be understandable to users with basic computer skills.
-- **Reliability:** The application should validate inputs and handle invalid entries appropriately.
-- **Data integrity:** Transactions should be stored consistently and calculations should be accurate.
-- **Maintainability:** The code should be organized into understandable functions or modules.
-- **Portability:** The application should run in a compatible Python environment.
-
-## Product Backlog
-
-Priorities are initial estimates and may change during development.
-
-| Priority | Feature | Status |
-|---|---|---|
-| P1 | Add income and expense transactions | Planned |
-| P2 | Categorize transactions | Planned |
-| P3 | View and search transaction history | Planned |
-| P4 | Calculate balance and spending summaries | Planned |
-| P5 | Set budgets and spending alerts | Planned |
-
-## Assumptions and Constraints
-
-- The initial version is intended for personal finance tracking.
-- Users will provide valid transaction details.
-- The project will be developed using Python and standard development tools.
-- Data storage will use a method selected by the team during implementation.
-- The initial scope does not require integration with bank accounts or payment services.
-- Authentication, cloud synchronization, and mobile applications are outside the initial scope unless later approved by the team.
+- **Income Management:** Record and manage income transactions.
+- **Expense Management:** Record and manage expenses.
+- **Transaction Categorization:** Organize transactions into meaningful categories.
+- **Transaction History:** View, search, and filter previous transactions.
+- **Balance Tracking:** Automatically calculate available balance.
+- **Spending Reports:** Generate monthly and category-based spending summaries.
+- **Budget Management:** Set monthly budgets and receive overspending alerts.
+- **CSV Export:** Export transaction records and reports.
+- **Exchange Rate Information:** Retrieve published exchange rates through an external API and web scraping.
 
 ## Technology Stack
 
-- **Language:** Python
-- **Version control:** Git
-- **Repository hosting:** GitHub
-- **Data storage:** To be finalized by the team
-- **User interface:** To be finalized by the team
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Desktop Interface | Tkinter |
+| Database | SQLite |
+| API Integration | aiohttp |
+| Web Scraping | BeautifulSoup4 |
+| Asynchronous Programming | asyncio |
+| Testing | pytest |
+| Executable Packaging | PyInstaller |
+| Version Control | Git |
+| Repository Hosting | GitHub |
 
-## Group Members
+**Default Currency:** PKR
 
-| Name | Roll Number | GitHub Username | Initial Responsibility |
-|---|---|---|---|
-| Suhaib Ahmad | 42 | SuhaibAhmad0507 | Not decided yet |
-| Muhammad Rehan Khan | 31 | DevRehan5599 | Not decided yet |
-| Maaz Khan | 21 | Maaz-Khann | Not decided yet |
+The application will initially operate as an offline-capable, single-user finance tracker. External exchange-rate information will be an optional feature and will not affect stored transaction values.
+
+## Software Development Practices
+
+The project incorporates the following software construction practices:
+
+- Modular and function-based programming.
+- Meaningful naming conventions and readable code.
+- Defensive programming and input validation.
+- Exception handling and data integrity checks.
+- API integration and web scraping.
+- Asynchronous programming where appropriate.
+- Dependency management using Python virtual environments and `requirements.txt`.
+- Unit testing using pytest.
+- Collaborative development using Git branches and pull requests.
+
+## Project Architecture
+
+The application follows a layered architecture to separate responsibilities:
+
+1. **Presentation Layer:** Handles the graphical user interface.
+2. **Business Logic Layer:** Manages transactions, budgets, calculations, and reports.
+3. **Data Access Layer:** Handles database operations using SQLite.
+4. **Integration Layer:** Manages external APIs, web scraping, and asynchronous tasks.
+5. **Utility Layer:** Provides shared validation and export functionality.
 
 ## Repository Structure
 
 ```text
-Finance-Tracker/
-├── README.md
-├── requirements.md
+FinanceTracker/
+│
 ├── src/
+│   └── finance_tracker/
+│       ├── database/
+│       ├── models/
+│       ├── services/
+│       ├── integrations/
+│       ├── ui/
+│       ├── utils/
+│       └── main.py
+│
 ├── tests/
-└── docs/
+├── docs/
+│   ├── requirements.md
+│   └── design-document.md
+│
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── run.py
 ```
 
-The team may adjust this structure as implementation progresses. The `requirements.md` file contains the initial project requirements.
+The directory structure may be extended as development progresses while maintaining the agreed architectural design.
 
-## Current Project Status
+## Installation and Execution
 
-**Phase:** Initial requirements and repository setup.
+### Prerequisites
 
-**Completed:** Initial project scope and core feature list defined.
+- Python (team-approved compatible version)
+- Git
+- Windows operating system for the executable build
+
+### Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/SuhaibAhmad0507/FinanceTracker.git
+cd FinanceTracker
+```
+
+Create and activate a virtual environment:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python run.py
+```
+
+### Windows Executable
+
+The final application will be packaged using PyInstaller.
+
+A standalone Windows executable will be provided with the project submission after testing.
+
+## Team Members
+
+| Name | Roll Number | GitHub Username | Primary Responsibility |
+|---|---:|---|---|
+| Suhaib Ahmad | 42 | [SuhaibAhmad0507](https://github.com/SuhaibAhmad0507) | Architecture, database, transaction services, integration and release |
+| Muhammad Rehan Khan | 31 | [DevRehan5599](https://github.com/DevRehan5599) | GUI development and transaction interface |
+| Maaz Khan | 21 | [Maaz-Khann](https://github.com/Maaz-Khann) | Budget management, reports, CSV export and external integrations |
+
+All members participate in testing, code reviews, integration, and project documentation.
+
+## Development Workflow
+
+The team follows a collaborative GitHub workflow:
+
+1. Tasks are assigned through GitHub Issues.
+2. Members create separate feature branches.
+3. Changes are committed with meaningful commit messages.
+4. Pull requests are opened for review.
+5. Reviewed changes are merged into the main branch.
+6. Features are tested and integrated incrementally.
+
+The `main` branch is maintained as the stable project branch.
+
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [Requirements Document](Requirements%20Document.pdf) | Initial project requirements |
+| [Software Design Document](docs/design-document.md) | Architecture, database design, module responsibilities, interfaces, and development guidelines |
+
+## Project Status
+
+**Current Phase:** Project planning and architecture finalization.
+
+**Completed:**
+- Initial project requirements.
+- Core feature identification.
+- Proposed software architecture.
+- Database design.
+- Team responsibilities.
+- Development workflow.
+
+**Upcoming:**
+- Project structure and database implementation.
+- Core transaction management.
+- GUI development.
+- Budgeting and reporting.
+- API and web scraping integration.
+- Testing and Windows executable packaging.
+
+---
+
+*Developed as a collaborative academic project for the Software Construction and Development Lab at the Institute of Management Sciences (IMSciences), Peshawar.*
