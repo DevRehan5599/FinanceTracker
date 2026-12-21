@@ -85,10 +85,13 @@
                          category, description, transaction_date
       categories         list of rows: id, name, type
       search_query       current search text (string)
-      budgets            list: category, amount_limit, spent,
-                         month, year   (Maaz - budget feature)
-      spending_summary   list: category, total (paisa)
-      alerts             list of overspending alert messages
+      budgets            rows from features.get_budgets():
+                         category, amount_limit_paisa, month, year
+      spending_summary   dicts from features.get_spending_summary():
+                         category, amount_limit_paisa, spent_paisa,
+                         remaining_paisa, is_over_budget, alert_message
+      alerts             dicts from features.get_overspending_alerts()
+                         with a "message" field (or plain strings)
 
     Budget form posts to /set-budget with fields:
       category_id, amount_limit, month, year
@@ -148,7 +151,7 @@
 
     {% for alert in alerts %}
         <div class="alert alert-warning" role="alert">
-            <strong>Budget alert:</strong> {{ alert }}
+            <strong>Budget alert:</strong> {{ alert.message | default(alert) }}
         </div>
     {% endfor %}
 
@@ -379,10 +382,12 @@
             <section class="card section-card mb-4" aria-label="Monthly budgets">
                 <div class="card-header">Monthly Budgets</div>
                 <div class="card-body">
-                    {% if budgets %}
-                        {% for budget in budgets %}
-                            {% set spent = budget.spent | default(0) %}
-                            {% set limit = budget.amount_limit | default(0) %}
+                    {% set budget_rows = spending_summary
+                         | selectattr("amount_limit_paisa") | list %}
+                    {% if budget_rows or budgets %}
+                        {% for budget in (budget_rows if budget_rows else budgets) %}
+                            {% set spent = budget.spent_paisa | default(budget.spent | default(0)) %}
+                            {% set limit = budget.amount_limit_paisa | default(budget.amount_limit | default(0)) %}
                             {% set percent = (spent / limit * 100) if limit else 0 %}
                             <div class="mb-3">
                                 <div class="d-flex justify-content-between">
@@ -420,7 +425,7 @@
                             {% for item in spending_summary %}
                                 <li class="list-group-item d-flex justify-content-between">
                                     <span>{{ item.category }}</span>
-                                    <span class="amount-expense">{{ pkr(item.total) }}</span>
+                                    <span class="amount-expense">{{ pkr(item.spent_paisa | default(item.total | default(0))) }}</span>
                                 </li>
                             {% endfor %}
                         </ul>
