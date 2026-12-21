@@ -45,7 +45,6 @@ FinanceTracker/
 ├── README.md
 ├── docs/
 │   ├── Requirements Document.pdf
-│   ├── design-document.pdf
 │   └── design-document.md
 └── templates/
     └── index.html
