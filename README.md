@@ -1,193 +1,98 @@
 # Finance Tracker
 
-A Python-based personal finance management application for recording income and expenses, organizing transactions, monitoring balances, and managing budgets.
+A simple web-based Finance Tracker developed using Python and Flask. The application helps users record income and expenses, organize transactions, monitor their balance, and manage monthly budgets.
 
-## Project Overview
+## Project Information
 
-Finance Tracker is a semester project developed for the **Software Construction and Development (SCD) Lab** course.
-
-The application aims to simplify personal financial management by providing tools to record transactions, analyze spending patterns, monitor available balances, and track budget limits.
-
-The project follows an **Agile and incremental development approach**, with collaborative development through Git and GitHub.
-
-## Features
-
-The planned application features include:
-
-- **Income Management:** Record and manage income transactions.
-- **Expense Management:** Record and manage expenses.
-- **Transaction Categorization:** Organize transactions into meaningful categories.
-- **Transaction History:** View, search, and filter previous transactions.
-- **Balance Tracking:** Automatically calculate available balance.
-- **Spending Reports:** Generate monthly and category-based spending summaries.
-- **Budget Management:** Set monthly budgets and receive overspending alerts.
-- **CSV Export:** Export transaction records and reports.
-- **Exchange Rate Information:** Retrieve published exchange rates through an external API and web scraping.
-
-## Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Desktop Interface | Tkinter |
-| Database | SQLite |
-| API Integration | aiohttp |
-| Web Scraping | BeautifulSoup4 |
-| Asynchronous Programming | asyncio |
-| Testing | pytest |
-| Executable Packaging | PyInstaller |
-| Version Control | Git |
-| Repository Hosting | GitHub |
-
-**Default Currency:** PKR
-
-The application will initially operate as an offline-capable, single-user finance tracker. External exchange-rate information will be an optional feature and will not affect stored transaction values.
-
-## Software Development Practices
-
-The project incorporates the following software construction practices:
-
-- Modular and function-based programming.
-- Meaningful naming conventions and readable code.
-- Defensive programming and input validation.
-- Exception handling and data integrity checks.
-- API integration and web scraping.
-- Asynchronous programming where appropriate.
-- Dependency management using Python virtual environments and `requirements.txt`.
-- Unit testing using pytest.
-- Collaborative development using Git branches and pull requests.
-
-## Project Architecture
-
-The application follows a layered architecture to separate responsibilities:
-
-1. **Presentation Layer:** Handles the graphical user interface.
-2. **Business Logic Layer:** Manages transactions, budgets, calculations, and reports.
-3. **Data Access Layer:** Handles database operations using SQLite.
-4. **Integration Layer:** Manages external APIs, web scraping, and asynchronous tasks.
-5. **Utility Layer:** Provides shared validation and export functionality.
-
-## Repository Structure
-
-```text
-FinanceTracker/
-│
-├── src/
-│   └── finance_tracker/
-│       ├── database/
-│       ├── models/
-│       ├── services/
-│       ├── integrations/
-│       ├── ui/
-│       ├── utils/
-│       └── main.py
-│
-├── tests/
-├── docs/
-│   ├── requirements.md
-│   └── design-document.md
-│
-├── requirements.txt
-├── .gitignore
-├── README.md
-└── run.py
-```
-
-The directory structure may be extended as development progresses while maintaining the agreed architectural design.
-
-## Installation and Execution
-
-### Prerequisites
-
-- Python (team-approved compatible version)
-- Git
-- Windows operating system for the executable build
-
-### Setup
-
-Clone the repository:
-
-```bash
-git clone https://github.com/SuhaibAhmad0507/FinanceTracker.git
-cd FinanceTracker
-```
-
-Create and activate a virtual environment:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
-python run.py
-```
-
-### Windows Executable
-
-The final application will be packaged using PyInstaller.
-
-A standalone Windows executable will be provided with the project submission after testing.
+- **Course:** Software Construction and Development (SCD)
+- **Project Type:** Semester Project
+- **Language:** Python
+- **Framework:** Flask
+- **Database:** SQLite
 
 ## Team Members
 
-| Name | Roll Number | GitHub Username | Primary Responsibility |
-|---|---:|---|---|
-| Suhaib Ahmad | 42 | [SuhaibAhmad0507](https://github.com/SuhaibAhmad0507) | Architecture, database, transaction services, integration and release |
-| Muhammad Rehan Khan | 31 | [DevRehan5599](https://github.com/DevRehan5599) | GUI development and transaction interface |
-| Maaz Khan | 21 | [Maaz-Khann](https://github.com/Maaz-Khann) | Budget management, reports, CSV export and external integrations |
+| Name | Roll Number | GitHub |
+|---|---:|---|
+| Suhaib Ahmad | 42 | [SuhaibAhmad0507](https://github.com/SuhaibAhmad0507) |
+| Muhammad Rehan Khan | 31 | [DevRehan5599](https://github.com/DevRehan5599) |
+| Maaz Khan | 21 | [Maaz-Khann](https://github.com/Maaz-Khann) |
 
-All members participate in testing, code reviews, integration, and project documentation.
+## Features
 
-## Development Workflow
+- Add income and expenses.
+- Categorize financial transactions.
+- View and search transaction history.
+- Calculate current account balance.
+- View spending summaries.
+- Set monthly budgets.
+- Receive alerts when spending exceeds budget limits.
 
-The team follows a collaborative GitHub workflow:
+## Technology Stack
 
-1. Tasks are assigned through GitHub Issues.
-2. Members create separate feature branches.
-3. Changes are committed with meaningful commit messages.
-4. Pull requests are opened for review.
-5. Reviewed changes are merged into the main branch.
-6. Features are tested and integrated incrementally.
+- **Backend:** Python, Flask
+- **Frontend:** HTML, CSS, Bootstrap
+- **Database:** SQLite
+- **Version Control:** Git and GitHub
 
-The `main` branch is maintained as the stable project branch.
+## Project Structure
 
-## Project Documentation
+```text
+FinanceTracker/
+├── app.py
+├── features.py
+├── requirements.txt
+├── README.md
+├── docs/
+│   ├── Requirements Document.pdf
+│   ├── design-document.pdf
+│   └── design-document.md
+└── templates/
+    └── index.html
+```
 
-| Document | Description |
-|---|---|
-| [Requirements Document](Requirements%20Document.pdf) | Initial project requirements |
-| [Software Design Document](docs/design-document.md) | Architecture, database design, module responsibilities, interfaces, and development guidelines |
+## Installation and Setup
 
-## Project Status
+1. Clone the repository:
 
-**Current Phase:** Project planning and architecture finalization.
+   ```bash
+   git clone https://github.com/SuhaibAhmad0507/FinanceTracker.git
+   ```
 
-**Completed:**
-- Initial project requirements.
-- Core feature identification.
-- Proposed software architecture.
-- Database design.
-- Team responsibilities.
-- Development workflow.
+2. Navigate to the project directory:
 
-**Upcoming:**
-- Project structure and database implementation.
-- Core transaction management.
-- GUI development.
-- Budgeting and reporting.
-- API and web scraping integration.
-- Testing and Windows executable packaging.
+   ```bash
+   cd FinanceTracker
+   ```
 
----
+3. Create and activate a virtual environment:
 
-*Developed as a collaborative academic project for the Software Construction and Development Lab at the Institute of Management Sciences (IMSciences), Peshawar.*
+   ```bash
+   python -m venv .venv
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+4. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Run the application:
+
+   ```bash
+   python app.py
+   ```
+
+6. Open the local address displayed in the terminal in your browser.
+
+## Project Scope
+
+This is a single-user, locally operated application. It uses manual transaction entry and local SQLite storage.
+
+Bank integration, automatic bank imports, online payments, cloud synchronization, and multi-user functionality are outside the current project scope.
